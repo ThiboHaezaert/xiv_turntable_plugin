@@ -1,78 +1,63 @@
-> ⚠️ **Don't click Fork!**
-> 
-> This is a GitHub Template repo. If you want to use this for a plugin, [use this template][new-repo] to make a new repo!
->
-> ![image](https://github.com/goatcorp/SamplePlugin/assets/16760685/d9732094-e1ed-4769-a70b-58ed2b92580c)
+# Turntable
 
-# SamplePlugin
+A Dalamud plugin for FINAL FANTASY XIV that lets you control Spotify without tabbing out.
 
-[![Use This Template badge](https://img.shields.io/badge/Use%20This%20Template-0?logo=github&labelColor=grey)][new-repo]
+- Now playing with album art, a seekable progress bar, play/pause, previous/next, shuffle, repeat and volume
+- Compact mini-player mode
+- Optional toast or chat message when the track changes
+- Slash commands that also work in macros
 
+## Two ways to talk to Spotify
 
-Simple example plugin for Dalamud.
+| | Windows media controls | Spotify Web API |
+|---|---|---|
+| Setup | None | Register a free Spotify app, paste its Client ID, log in once |
+| Spotify Premium | Not needed | Required for playback control |
+| Play/pause, skip, seek, track info, art | ✅ | ✅ |
+| Volume | ✅ (Spotify's slider in the Windows volume mixer) | ✅ (Spotify's own volume) |
+| Shuffle / repeat | ✅ if Spotify exposes them | ✅ |
+| Playlists, search, queue, switching devices | ❌ | ✅ |
+| Controls Spotify on other devices (phone, speaker) | ❌ | ✅ |
 
-This is not designed to be the simplest possible example, but it is also not designed to cover everything you might want to do. For more detailed questions, come ask in [the Discord](https://discord.gg/holdshift).
+In **Auto** mode (the default) the plugin uses the Web API when you've connected an account and falls back to Windows media controls when you haven't.
 
-## Main Points
+### Connecting the Web API
 
-* Simple functional plugin
-  * Slash command
-  * Main UI
-  * Settings UI
-  * Image loading
-  * Plugin json
-* Simple, slightly-improved plugin configuration handling
-* Project organization
-  * Copies all necessary plugin files to the output directory
-    * Does not copy dependencies that are provided by dalamud
-    * Output directory can be zipped directly and have exactly what is required
-  * Hides data files from visual studio to reduce clutter
-    * Also allows having data files in different paths than VS would usually allow if done in the IDE directly
+1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) and create an app.
+2. Add the redirect URI `http://127.0.0.1:5543/callback`. The settings window shows the exact value, with a copy button.
+3. Tick **Web API**, save, and copy the app's **Client ID** into Turntable's settings.
+4. Click **Connect Spotify** and log in through the browser tab that opens.
 
+The login uses PKCE, so no client secret is needed. The refresh token is kept in the plugin's config file in plain text.
 
-The intention is less that any of this is used directly in other projects, and more to show how similar things can be done.
+## Commands
 
-## How To Use
+| Command | |
+|---|---|
+| `/tt` or `/turntable` | Toggle the player |
+| `/tt play`, `/tt pause`, `/tt toggle` | Playback |
+| `/tt next`, `/tt prev` | Skip |
+| `/tt vol 40`, `/tt vol +10`, `/tt vol -10` | Volume |
+| `/tt shuffle [on\|off]`, `/tt repeat [off\|on\|track]` | Shuffle / repeat. With no argument they toggle (shuffle) or cycle (repeat) |
+| `/tt now` | Print the current track in chat |
+| `/tt mini` | Toggle compact mode |
+| `/tt config` | Settings |
 
-### Getting Started
+## Building and loading
 
-To begin, [clone this template repository][new-repo] to your own GitHub account. This will automatically bring in everything you need to get a jumpstart on development. You do not need to fork this repository unless you intend to contribute modifications to it.
+Requirements: the .NET 10 SDK and XIVLauncher with Dalamud, run at least once.
 
-Be sure to also check out the [Dalamud Developer Docs][dalamud-docs] for helpful information about building your own plugin. The Developer Docs includes helpful information about all sorts of things, including [how to submit][submit] your newly-created plugin to the official repository. Assuming you use this template repository, the provided project build configuration and license are already chosen to make everything a breeze.
+```
+dotnet build -c Release
+```
 
-[new-repo]: https://github.com/new?template_name=SamplePlugin&template_owner=goatcorp
-[dalamud-docs]: https://dalamud.dev
-[submit]: https://dalamud.dev/plugin-publishing/submission
+In game, go to `/xlsettings` → **Experimental** and add the full path to `Turntable\bin\x64\Release\Turntable.dll` under **Dev Plugin Locations**. Then go to `/xlplugins` → **Dev Tools** → **Installed Dev Plugins** and enable Turntable.
 
-### Prerequisites
+## Layout
 
-SamplePlugin assumes all the following prerequisites are met:
-
-* XIVLauncher, FINAL FANTASY XIV, and Dalamud have all been installed and the game has been run with Dalamud at least once.
-* XIVLauncher is installed to its default directories and configurations.
-  * If a custom path is required for Dalamud's dev directory, it must be set with the `DALAMUD_HOME` environment variable.
-* A .NET Core 8 SDK has been installed and configured, or is otherwise available. (In most cases, the IDE will take care of this.)
-
-### Building
-
-1. Open up `SamplePlugin.sln` in your C# editor of choice (likely [Visual Studio](https://visualstudio.microsoft.com) or [JetBrains Rider](https://www.jetbrains.com/rider/)).
-2. Build the solution. By default, this will build a `Debug` build, but you can switch to `Release` in your IDE.
-3. The resulting plugin can be found at `SamplePlugin/bin/x64/Debug/SamplePlugin.dll` (or `Release` if appropriate.)
-
-### Activating in-game
-
-1. Launch the game and use `/xlsettings` in chat or `xlsettings` in the Dalamud Console to open up the Dalamud settings.
-    * In here, go to `Experimental`, and add the full path to the `SamplePlugin.dll` to the list of Dev Plugin Locations.
-2. Next, use `/xlplugins` (chat) or `xlplugins` (console) to open up the Plugin Installer.
-    * In here, go to `Dev Tools > Installed Dev Plugins`, and the `SamplePlugin` should be visible. Enable it.
-3. You should now be able to use `/pmycommand` (chat) or `pmycommand` (console)!
-
-Note that you only need to add it to the Dev Plugin Locations once (Step 1); it is preserved afterwards. You can disable, enable, or load your plugin on startup through the Plugin Installer.
-
-### Reconfiguring for your own uses
-
-Replace all references to `SamplePlugin` in all the files and filenames with your desired name, then start building the plugin of your dreams. You'll figure it out 😁
-
-Dalamud will load the JSON file (by default, `SamplePlugin/SamplePlugin.json`) next to your DLL and use it for metadata, including the description for your plugin in the Plugin Installer. Make sure to update this with information relevant to _your_ plugin!
-
-All participation in this repository is governed by our [Code of Conduct](https://dalamud.dev/code-of-conduct). If you used AI tooling at any point, review the [AI Usage Policy](https://dalamud.dev/plugin-publishing/ai-policy) and disclose your level of AI use. Entirely AI-generated submissions will be rejected, and undisclosed AI use may result in a ban.
+- `Turntable/Playback/MediaSessionSource.cs`: Windows media session (SMTC) backend
+- `Turntable/Playback/SpotifyAudioVolume.cs`: Spotify's volume in the Windows mixer (Core Audio COM)
+- `Turntable/Spotify/SpotifyClient.cs`: OAuth PKCE login and HTTP for the Web API
+- `Turntable/Spotify/SpotifyWebSource.cs`: Web API backend, plus playlists, search and devices
+- `Turntable/Playback/PlayerController.cs`: picks the backend and runs commands off the game thread
+- `Turntable/Windows/`: player and settings windows

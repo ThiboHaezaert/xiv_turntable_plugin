@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <!-- Windows 10 SDK TFM is needed for the Windows media session (SMTC) WinRT APIs. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+
+    <Version>0.1.0.0</Version>
+    <!-- Manifest fields (see https://github.com/goatcorp/DalamudPackager/blob/827d88dc/DalamudPackager/DalamudPackager.cs#L420) -->
+    <Author>Thibo Haezaert</Author>
+    <Name>Turntable</Name>
+    <Punchline>Control Spotify without leaving the game.</Punchline>
+    <Description>An in-game Spotify player: play/pause, skip, seek, volume and track info, plus playlists, search and device switching when connected to the Spotify Web API.
+Works out of the box through Windows media controls; connecting a Spotify account is optional.
+Use /tt to open the player, or /tt next, /tt pause, /tt vol 50 ... in macros.</Description>
+    <RepoUrl>https://github.com/ThiboHaezaert/xiv_turntable</RepoUrl>
+    <Tags>spotify;music;media;player</Tags>
+  </PropertyGroup>
+</Project>

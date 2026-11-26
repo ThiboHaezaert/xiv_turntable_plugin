@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Turntable/Turntable.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>
