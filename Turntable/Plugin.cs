@@ -4,6 +4,7 @@ using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
+using Turntable.Lyrics;
 using Turntable.Playback;
 using Turntable.Windows;
 
@@ -25,6 +26,8 @@ public sealed class Plugin : IDalamudPlugin
     private readonly WindowSystem windowSystem = new("Turntable");
     private readonly PlayerWindow playerWindow;
     private readonly ConfigWindow configWindow;
+    private readonly LyricsService lyrics = new();
+    private readonly LyricsWindow lyricsWindow;
     private string? lastTrackKey;
 
     public Plugin()
@@ -35,13 +38,15 @@ public sealed class Plugin : IDalamudPlugin
         playerWindow = new PlayerWindow(this, player) { IsOpen = Configuration.OpenOnStartup };
         configWindow = new ConfigWindow(this, player);
         windowSystem.AddWindow(playerWindow);
+        lyricsWindow = new LyricsWindow(this, player, lyrics);
         windowSystem.AddWindow(configWindow);
+        windowSystem.AddWindow(lyricsWindow);
 
         foreach (var command in Commands)
         {
             CommandManager.AddHandler(command, new CommandInfo(OnCommand)
             {
-                HelpMessage = "Toggle the Spotify player. Subcommands: play, pause, toggle, next, prev, vol <0-100|+n|-n>, shuffle, repeat, now, mini, config.",
+                HelpMessage = "Toggle the Spotify player. Subcommands: play, pause, toggle, next, prev, vol <0-100|+n|-n>, shuffle, repeat, now, lyrics, mini, config.",
                 ShowInHelp = command == Commands[0],
             });
         }
@@ -56,10 +61,12 @@ public sealed class Plugin : IDalamudPlugin
 
     public void ToggleConfigUi() => configWindow.Toggle();
     public void ToggleMainUi() => playerWindow.Toggle();
+    public void ToggleLyricsUi() => lyricsWindow.Toggle();
+    public bool LyricsOpen => lyricsWindow.IsOpen;
 
     private void OnFrameworkUpdate(IFramework framework)
     {
-        player.Web.FastPolling = playerWindow.IsOpen;
+        player.Web.FastPolling = playerWindow.IsOpen || lyricsWindow.IsOpen;
 
         var state = player.State;
         if (state == null || string.IsNullOrEmpty(state.Title))
@@ -132,11 +139,14 @@ public sealed class Plugin : IDalamudPlugin
                 Configuration.Save();
                 playerWindow.IsOpen = true;
                 break;
+            case "lyrics" or "lyric" or "l":
+                lyricsWindow.Toggle();
+                break;
             case "config" or "settings":
                 configWindow.Toggle();
                 break;
             default:
-                ChatGui.PrintError($"Unknown command \"{sub}\". Try: play, pause, toggle, next, prev, vol <n>, shuffle, repeat, now, mini, config.", "Turntable");
+                ChatGui.PrintError($"Unknown command \"{sub}\". Try: play, pause, toggle, next, prev, vol <n>, shuffle, repeat, now, lyrics, mini, config.", "Turntable");
                 break;
         }
     }
@@ -193,6 +203,8 @@ public sealed class Plugin : IDalamudPlugin
         windowSystem.RemoveAllWindows();
         playerWindow.Dispose();
         configWindow.Dispose();
+        lyricsWindow.Dispose();
+        lyrics.Dispose();
         player.Dispose();
     }
 }

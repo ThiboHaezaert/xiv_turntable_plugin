@@ -37,5 +37,14 @@ public class Configuration : IPluginConfiguration
     public bool OpenOnStartup { get; set; }
     public TrackNotification TrackNotification { get; set; } = TrackNotification.None;
 
+    /// <summary>Shifts lyric timing; positive shows lines later.</summary>
+    public int LyricsOffsetMs { get; set; }
+
+    public const int MinLyricsFontSize = 12;
+    public const int MaxLyricsFontSize = 72;
+
+    /// <summary>Lyrics font size in pixels (before Dalamud's global UI scale).</summary>
+    public int LyricsFontSize { get; set; } = 22;
+
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
 }

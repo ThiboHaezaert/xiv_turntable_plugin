@@ -190,8 +190,31 @@ public sealed class ConfigWindow : Window, IDisposable
         }
 
         ImGui.Spacing();
+        ImGui.TextColored(Good, "Lyrics");
+        ImGui.Separator();
+        var fontSize = config.LyricsFontSize;
+        ImGui.SetNextItemWidth(140 * ImGuiHelpers.GlobalScale);
+        if (ImGui.SliderInt("Font size (px)", ref fontSize, Configuration.MinLyricsFontSize, Configuration.MaxLyricsFontSize))
+        {
+            config.LyricsFontSize = fontSize;
+            config.Save();
+        }
+
+        var offset = config.LyricsOffsetMs;
+        ImGui.SetNextItemWidth(140 * ImGuiHelpers.GlobalScale);
+        if (ImGui.InputInt("Sync offset (ms)", ref offset, 100, 500))
+        {
+            config.LyricsOffsetMs = Math.Clamp(offset, -10000, 10000);
+            config.Save();
+        }
+
+        Wrapped(Dim, "Positive values show lines later. You can also nudge it with the -/+ buttons on the lyrics window's title bar. " +
+                     "Lyrics come from LRCLIB (lrclib.net): while the lyrics window is open, the current track's title, artist, album " +
+                     "and length are sent there to look them up.");
+
+        ImGui.Spacing();
         Wrapped(Dim, "Commands: /tt (toggle player), /tt play | pause | toggle | next | prev | vol <0-100|+n|-n> | " +
-                     "shuffle | repeat | now | mini | config. These work in macros too.");
+                     "shuffle | repeat | now | lyrics | mini | config. These work in macros too.");
     }
 
     private static void Wrapped(Vector4? color, string text)

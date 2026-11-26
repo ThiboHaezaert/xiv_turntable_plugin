@@ -48,6 +48,13 @@ public sealed class PlayerWindow : Window, IDisposable
         [
             new TitleBarButton
             {
+                Icon = FontAwesomeIcon.Microphone,
+                IconOffset = new Vector2(2, 1),
+                Click = _ => plugin.ToggleLyricsUi(),
+                ShowTooltip = () => ImGui.SetTooltip("Lyrics"),
+            },
+            new TitleBarButton
+            {
                 Icon = FontAwesomeIcon.Cog,
                 IconOffset = new Vector2(2, 1),
                 Click = _ => plugin.ToggleConfigUi(),

@@ -3,6 +3,7 @@
 A Dalamud plugin for FINAL FANTASY XIV that lets you control Spotify without tabbing out.
 
 - Now playing with album art, a seekable progress bar, play/pause, previous/next, shuffle, repeat and volume
+- Real-time synced lyrics from [LRCLIB](https://lrclib.net). The current line is highlighted and stays centred, clicking a line seeks to it, and there's an adjustable sync offset
 - Compact mini-player mode
 - Optional toast or chat message when the track changes
 - Slash commands that also work in macros
@@ -40,6 +41,7 @@ The login uses PKCE, so no client secret is needed. The refresh token is kept in
 | `/tt vol 40`, `/tt vol +10`, `/tt vol -10` | Volume |
 | `/tt shuffle [on\|off]`, `/tt repeat [off\|on\|track]` | Shuffle / repeat. With no argument they toggle (shuffle) or cycle (repeat) |
 | `/tt now` | Print the current track in chat |
+| `/tt lyrics` | Toggle the lyrics window |
 | `/tt mini` | Toggle compact mode |
 | `/tt config` | Settings |
 
@@ -59,5 +61,6 @@ In game, go to `/xlsettings` → **Experimental** and add the full path to `Turn
 - `Turntable/Playback/SpotifyAudioVolume.cs`: Spotify's volume in the Windows mixer (Core Audio COM)
 - `Turntable/Spotify/SpotifyClient.cs`: OAuth PKCE login and HTTP for the Web API
 - `Turntable/Spotify/SpotifyWebSource.cs`: Web API backend, plus playlists, search and devices
+- `Turntable/Lyrics/LyricsService.cs`: LRCLIB lookup and LRC parsing
 - `Turntable/Playback/PlayerController.cs`: picks the backend and runs commands off the game thread
 - `Turntable/Windows/`: player and settings windows
