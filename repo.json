@@ -1,0 +1,20 @@
+[
+  {
+    "Author": "Thibo Haezaert",
+    "Name": "Turntable",
+    "InternalName": "Turntable",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "An in-game Spotify player: play/pause, skip, seek, volume and track info, plus playlists, search and device switching when connected to the Spotify Web API.\nWorks out of the box through Windows media controls; connecting a Spotify account is optional.\nUse /tt to open the player, or /tt next, /tt pause, /tt vol 50 ... in macros.",
+    "Punchline": "Control Spotify without leaving the game.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/ThiboHaezaert/xiv_turntable_plugin",
+    "Tags": ["spotify", "music", "media", "player"],
+    "DalamudApiLevel": 15,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip",
+    "DownloadLinkTesting": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip"
+  }
+]

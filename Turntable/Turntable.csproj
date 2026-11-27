@@ -13,7 +13,7 @@
     <Description>An in-game Spotify player: play/pause, skip, seek, volume and track info, plus playlists, search and device switching when connected to the Spotify Web API.
 Works out of the box through Windows media controls; connecting a Spotify account is optional.
 Use /tt to open the player, or /tt next, /tt pause, /tt vol 50 ... in macros.</Description>
-    <RepoUrl>https://github.com/ThiboHaezaert/xiv_turntable</RepoUrl>
+    <RepoUrl>https://github.com/ThiboHaezaert/xiv_turntable_plugin</RepoUrl>
     <Tags>spotify;music;media;player</Tags>
   </PropertyGroup>
 </Project>
