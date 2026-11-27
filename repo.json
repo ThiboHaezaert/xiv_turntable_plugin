@@ -13,8 +13,8 @@
     "LoadPriority": 0,
     "AcceptsFeedback": true,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip",
-    "DownloadLinkTesting": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/latest/download/latest.zip"
+    "DownloadLinkInstall": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/download/v1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/download/v1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/ThiboHaezaert/xiv_turntable_plugin/releases/download/v1.0.0/latest.zip"
   }
 ]
