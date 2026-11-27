@@ -8,10 +8,8 @@ using Windows.Storage.Streams;
 
 namespace Turntable.Playback;
 
-/// <summary>
-/// Controls whatever Spotify (or another player) reports to the Windows media overlay (SMTC).
-/// Needs no account or setup, but can't do playlists, search or devices.
-/// </summary>
+// Controls whatever Spotify (or another player) reports to the Windows media overlay (SMTC).
+// Needs no account or setup, but can't do playlists, search or devices.
 internal sealed class MediaSessionSource : IPlaybackSource
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(500);

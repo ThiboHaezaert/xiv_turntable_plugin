@@ -5,7 +5,7 @@ using Dalamud.Interface.Textures.TextureWraps;
 
 namespace Turntable.Playback;
 
-/// <summary>Holds the texture for the current track's artwork, loading new art in the background as tracks change.</summary>
+// Holds the texture for the current track's artwork, loading new art in the background as tracks change.
 internal sealed class ArtworkCache : IDisposable
 {
     private readonly object gate = new();

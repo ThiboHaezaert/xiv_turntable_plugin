@@ -5,7 +5,7 @@ namespace Turntable;
 
 public enum SourceMode
 {
-    /// <summary>Use the Spotify Web API when connected and something is playing, otherwise Windows media controls.</summary>
+    // Use the Spotify Web API when connected and something is playing, otherwise Windows media controls.
     Auto,
     MediaSessionOnly,
     WebApiOnly,
@@ -25,7 +25,7 @@ public class Configuration : IPluginConfiguration
 
     public SourceMode SourceMode { get; set; } = SourceMode.Auto;
 
-    /// <summary>When using Windows media controls, ignore players other than Spotify.</summary>
+    // When using Windows media controls, ignore players other than Spotify.
     public bool SpotifyOnly { get; set; } = true;
 
     public string SpotifyClientId { get; set; } = string.Empty;
@@ -37,13 +37,13 @@ public class Configuration : IPluginConfiguration
     public bool OpenOnStartup { get; set; }
     public TrackNotification TrackNotification { get; set; } = TrackNotification.None;
 
-    /// <summary>Shifts lyric timing; positive shows lines later.</summary>
+    // Shifts lyric timing; positive shows lines later.
     public int LyricsOffsetMs { get; set; }
 
     public const int MinLyricsFontSize = 12;
     public const int MaxLyricsFontSize = 72;
 
-    /// <summary>Lyrics font size in pixels (before Dalamud's global UI scale).</summary>
+    // Lyrics font size in pixels (before Dalamud's global UI scale).
     public int LyricsFontSize { get; set; } = 22;
 
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);

@@ -24,7 +24,7 @@ public enum RepeatMode
     Track,
 }
 
-/// <summary>An immutable snapshot of what is playing. Sources replace it wholesale on every refresh.</summary>
+// An immutable snapshot of what is playing. Sources replace it wholesale on every refresh.
 public sealed record PlaybackState
 {
     public string Title { get; init; } = string.Empty;
@@ -35,14 +35,14 @@ public sealed record PlaybackState
     public TimeSpan Position { get; init; }
     public TimeSpan Duration { get; init; }
 
-    /// <summary>When <see cref="Position"/> was measured, so the UI can extrapolate between refreshes.</summary>
+    // When Position was measured, so the UI can extrapolate between refreshes.
     public DateTime SampledAtUtc { get; init; } = DateTime.UtcNow;
 
     public int? Volume { get; init; }
     public bool? Shuffle { get; init; }
     public RepeatMode? Repeat { get; init; }
 
-    /// <summary>Changes whenever the artwork changes; null when there is none.</summary>
+    // Changes whenever the artwork changes; null when there is none.
     public string? ArtworkKey { get; init; }
 
     public string? Device { get; init; }
@@ -78,6 +78,6 @@ public interface IPlaybackSource : IDisposable
     Task SetShuffleAsync(bool enabled);
     Task SetRepeatAsync(RepeatMode mode);
 
-    /// <summary>Loads encoded image bytes (png/jpg) for <paramref name="state"/>'s artwork.</summary>
+    // Loads encoded image bytes (png/jpg) for state's artwork.
     Task<byte[]?> FetchArtworkAsync(PlaybackState state, CancellationToken ct);
 }

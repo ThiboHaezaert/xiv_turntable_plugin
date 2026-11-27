@@ -1,4 +1,4 @@
-name: Sample PR Builder for Turntable
+name: PR Build
 
 on:
   pull_request:

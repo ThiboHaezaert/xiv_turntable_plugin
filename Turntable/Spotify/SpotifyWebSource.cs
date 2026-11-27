@@ -14,7 +14,7 @@ public sealed record SpotifyPlaylist(string Name, string Uri, string Owner);
 public sealed record SpotifyTrack(string Name, string Uri, string Artists, string Album, TimeSpan Duration);
 public sealed record SpotifyDevice(string Id, string Name, string Type, bool IsActive, int? Volume);
 
-/// <summary>Polls the Spotify Web API player endpoint and exposes library features (playlists, search, devices).</summary>
+// Polls the Spotify Web API player endpoint and exposes library features (playlists, search, devices).
 internal sealed class SpotifyWebSource : IPlaybackSource
 {
     private static readonly TimeSpan FastPoll = TimeSpan.FromSeconds(1.5);
@@ -39,7 +39,7 @@ internal sealed class SpotifyWebSource : IPlaybackSource
     public string Name => "Spotify Web API";
     public PlaybackState? State => state;
 
-    /// <summary>Set by the UI each frame; polls faster while the player is visible.</summary>
+    // Set by the UI each frame; polls faster while the player is visible.
     public bool FastPolling { get; set; }
 
     public string? LastPollError { get; private set; }
@@ -93,7 +93,7 @@ internal sealed class SpotifyWebSource : IPlaybackSource
         }
     }
 
-    /// <summary>Refresh soon, giving Spotify a moment to apply the command we just sent.</summary>
+    // Refresh soon, giving Spotify a moment to apply the command we just sent.
     private void RefreshSoon()
     {
         _ = Task.Delay(350).ContinueWith(_ =>
@@ -356,7 +356,7 @@ internal sealed class SpotifyWebSource : IPlaybackSource
             ? items.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.Object)
             : [];
 
-    /// <summary>Picks the smallest image that is still at least 200px, which is plenty for the player.</summary>
+    // Picks the smallest image that is still at least 200px, which is plenty for the player.
     private static string? PickImage(JsonElement e)
     {
         if (!e.TryGetProperty("images", out var images) || images.ValueKind != JsonValueKind.Array)

@@ -3,11 +3,9 @@ using Dalamud.Interface.ManagedFontAtlas;
 
 namespace Turntable.Windows;
 
-/// <summary>
-/// The Dalamud default font (with FontAwesome icons merged in) built at a configurable pixel size.
-/// Changing the size rebuilds the font in the background; the previous size keeps being used until
-/// the new one is ready, and rebuilds are debounced so dragging a slider doesn't rebuild every frame.
-/// </summary>
+// The Dalamud default font (with FontAwesome icons merged in) built at a configurable pixel size.
+// Changing the size rebuilds the font in the background; the previous size keeps being used until
+// the new one is ready, and rebuilds are debounced so dragging a slider doesn't rebuild every frame.
 internal sealed class SizedFont : IDisposable
 {
     private static readonly TimeSpan Debounce = TimeSpan.FromMilliseconds(250);
@@ -18,7 +16,7 @@ internal sealed class SizedFont : IDisposable
     private float wantedSize;
     private DateTime wantedSinceUtc;
 
-    /// <summary>Call every frame with the desired size; pushes the font if one is available.</summary>
+    // Call every frame with the desired size; pushes the font if one is available.
     public IDisposable? Push(float sizePx)
     {
         Update(sizePx);

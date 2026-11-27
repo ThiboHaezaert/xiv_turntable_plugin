@@ -4,10 +4,8 @@ using System.Runtime.InteropServices;
 
 namespace Turntable.Playback;
 
-/// <summary>
-/// Reads and sets Spotify's per-app volume in the Windows volume mixer (Core Audio).
-/// This lets the media session source offer a volume slider without the Web API.
-/// </summary>
+// Reads and sets Spotify's per-app volume in the Windows volume mixer (Core Audio).
+// This lets the media session source offer a volume slider without the Web API.
 internal static class SpotifyAudioVolume
 {
     private const int DeviceStateActive = 0x1;

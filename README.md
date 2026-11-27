@@ -14,11 +14,11 @@ A Dalamud plugin for FINAL FANTASY XIV that lets you control Spotify without tab
 |---|---|---|
 | Setup | None | Register a free Spotify app, paste its Client ID, log in once |
 | Spotify Premium | Not needed | Required for playback control |
-| Play/pause, skip, seek, track info, art | ✅ | ✅ |
-| Volume | ✅ (Spotify's slider in the Windows volume mixer) | ✅ (Spotify's own volume) |
-| Shuffle / repeat | ✅ if Spotify exposes them | ✅ |
-| Playlists, search, queue, switching devices | ❌ | ✅ |
-| Controls Spotify on other devices (phone, speaker) | ❌ | ✅ |
+| Play/pause, skip, seek, track info, art | Yes | Yes |
+| Volume | Yes (Spotify's slider in the Windows volume mixer) | Yes (Spotify's own volume) |
+| Shuffle / repeat | If Spotify exposes them | Yes |
+| Playlists, search, queue, switching devices | No | Yes |
+| Controls Spotify on other devices (phone, speaker) | No | Yes |
 
 In **Auto** mode (the default) the plugin uses the Web API when you've connected an account and falls back to Windows media controls when you haven't.
 
@@ -53,14 +53,4 @@ Requirements: the .NET 10 SDK and XIVLauncher with Dalamud, run at least once.
 dotnet build -c Release
 ```
 
-In game, go to `/xlsettings` → **Experimental** and add the full path to `Turntable\bin\x64\Release\Turntable.dll` under **Dev Plugin Locations**. Then go to `/xlplugins` → **Dev Tools** → **Installed Dev Plugins** and enable Turntable.
-
-## Layout
-
-- `Turntable/Playback/MediaSessionSource.cs`: Windows media session (SMTC) backend
-- `Turntable/Playback/SpotifyAudioVolume.cs`: Spotify's volume in the Windows mixer (Core Audio COM)
-- `Turntable/Spotify/SpotifyClient.cs`: OAuth PKCE login and HTTP for the Web API
-- `Turntable/Spotify/SpotifyWebSource.cs`: Web API backend, plus playlists, search and devices
-- `Turntable/Lyrics/LyricsService.cs`: LRCLIB lookup and LRC parsing
-- `Turntable/Playback/PlayerController.cs`: picks the backend and runs commands off the game thread
-- `Turntable/Windows/`: player and settings windows
+In game, go to `/xlsettings` > **Experimental** and add the full path to `Turntable\bin\x64\Release\Turntable.dll` under **Dev Plugin Locations**. Then go to `/xlplugins` > **Dev Tools** > **Installed Dev Plugins** and enable Turntable.

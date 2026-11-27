@@ -28,7 +28,7 @@ public sealed record LyricsResult(LyricsStatus Status, IReadOnlyList<LyricLine> 
 {
     public static readonly LyricsResult Loading = new(LyricsStatus.Loading, []);
 
-    /// <summary>Index of the line being sung at <paramref name="position"/>, or -1 before the first line.</summary>
+    // Index of the line being sung at position, or -1 before the first line.
     public int IndexAt(TimeSpan position)
     {
         if (Status != LyricsStatus.Synced)
@@ -52,7 +52,7 @@ public sealed record LyricsResult(LyricsStatus Status, IReadOnlyList<LyricLine> 
     }
 }
 
-/// <summary>Fetches lyrics from LRCLIB (https://lrclib.net), a free open lyrics database with time-synced lyrics.</summary>
+// Fetches lyrics from LRCLIB (https://lrclib.net), a free open lyrics database with time-synced lyrics.
 internal sealed partial class LyricsService : IDisposable
 {
     private const string ApiBase = "https://lrclib.net/api/";
@@ -67,7 +67,7 @@ internal sealed partial class LyricsService : IDisposable
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Turntable-Dalamud/0.1");
     }
 
-    /// <summary>Returns the lyrics for <paramref name="state"/>, starting a background lookup on first request.</summary>
+    // Returns the lyrics for state, starting a background lookup on first request.
     public LyricsResult Get(PlaybackState state)
     {
         var key = state.TrackKey;
@@ -85,7 +85,7 @@ internal sealed partial class LyricsService : IDisposable
         return LyricsResult.Loading;
     }
 
-    /// <summary>Forget a cached result (e.g. to retry after an error).</summary>
+    // Forget a cached result (e.g. to retry after an error).
     public void Invalidate(PlaybackState state) => cache.TryRemove(state.TrackKey, out _);
 
     private async Task LoadAsync(string key, PlaybackState state)
@@ -113,7 +113,7 @@ internal sealed partial class LyricsService : IDisposable
         if (title.Length == 0)
             return new LyricsResult(LyricsStatus.NotFound, []);
 
-        // 1) Exact match on title/artist/album/duration (LRCLIB tolerates ±2s on duration).
+        // Exact lookup first. LRCLIB allows a couple of seconds of slack on the duration.
         if (state.Duration > TimeSpan.Zero && artist.Length > 0)
         {
             var url = $"get?track_name={Esc(title)}&artist_name={Esc(artist)}&album_name={Esc(state.Album)}" +
@@ -132,7 +132,7 @@ internal sealed partial class LyricsService : IDisposable
             }
         }
 
-        // 2) Fuzzy search, preferring synced lyrics with the closest duration.
+        // Otherwise search, and take the synced result with the closest duration.
         var searchUrl = artist.Length > 0
             ? $"search?track_name={Esc(CleanTitle(title))}&artist_name={Esc(artist)}"
             : $"search?q={Esc(CleanTitle(title))}";
@@ -199,14 +199,14 @@ internal sealed partial class LyricsService : IDisposable
         return lines;
     }
 
-    /// <summary>"Artist A, Artist B" -> "Artist A". LRCLIB matches best on the main artist.</summary>
+    // "Artist A, Artist B" -> "Artist A". LRCLIB matches best on the main artist.
     private static string PrimaryArtist(string artist)
     {
         var comma = artist.IndexOf(", ", StringComparison.Ordinal);
         return (comma > 0 ? artist[..comma] : artist).Trim();
     }
 
-    /// <summary>Strips "- Remastered 2011", "(feat. X)" etc. for fuzzy search.</summary>
+    // Strips "- Remastered 2011", "(feat. X)" etc. for fuzzy search.
     private static string CleanTitle(string title)
     {
         var cleaned = Regex.Replace(title, @"\s*[\(\[](feat\.?|ft\.?|with|remaster|live|mono|stereo)[^\)\]]*[\)\]]", string.Empty, RegexOptions.IgnoreCase);

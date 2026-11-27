@@ -23,10 +23,8 @@ public sealed class SpotifyApiException(HttpStatusCode status, string? reason, s
     public string? Reason { get; } = reason;
 }
 
-/// <summary>
-/// Spotify Web API client using the Authorization Code + PKCE flow, so no client secret is needed.
-/// The OAuth redirect is caught by a tiny loopback HTTP listener on 127.0.0.1.
-/// </summary>
+// Spotify Web API client using the Authorization Code + PKCE flow, so no client secret is needed.
+// The OAuth redirect is caught by a tiny loopback HTTP listener on 127.0.0.1.
 internal sealed class SpotifyClient : IDisposable
 {
     private const string AccountsBase = "https://accounts.spotify.com";
@@ -60,7 +58,7 @@ internal sealed class SpotifyClient : IDisposable
     public string? Status { get; private set; }
     public string? UserName { get; private set; }
 
-    /// <summary>Spotify is rate limiting us until this time; pollers should back off.</summary>
+    // Spotify is rate limiting us until this time; pollers should back off.
     public DateTime RateLimitedUntilUtc { get; private set; }
 
     public string RedirectUri => $"http://127.0.0.1:{config.SpotifyRedirectPort}/callback";
@@ -298,7 +296,7 @@ internal sealed class SpotifyClient : IDisposable
 
     #region Requests
 
-    /// <summary>Sends an API request, refreshing the access token once on 401. Throws <see cref="SpotifyApiException"/> on failure.</summary>
+    // Sends an API request, refreshing the access token once on 401. Throws SpotifyApiException on failure.
     public async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, object? body = null, CancellationToken ct = default)
     {
         for (var attempt = 0; ; attempt++)

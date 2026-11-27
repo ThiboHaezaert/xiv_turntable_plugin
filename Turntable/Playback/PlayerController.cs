@@ -4,7 +4,7 @@ using Turntable.Spotify;
 
 namespace Turntable.Playback;
 
-/// <summary>Chooses which source drives the player and runs commands against it without blocking the game.</summary>
+// Chooses which source drives the player and runs commands against it without blocking the game.
 internal sealed class PlayerController : IDisposable
 {
     private readonly Configuration config;
@@ -22,7 +22,7 @@ internal sealed class PlayerController : IDisposable
     public string? LastError { get; private set; }
     public DateTime LastErrorUtc { get; private set; }
 
-    /// <summary>The source currently shown in the player, and its state (null when nothing is playing).</summary>
+    // The source currently shown in the player, and its state (null when nothing is playing).
     public (IPlaybackSource Source, PlaybackState? State) Current
     {
         get
@@ -43,7 +43,7 @@ internal sealed class PlayerController : IDisposable
 
     public PlaybackState? State => Current.State;
 
-    /// <summary>Fire-and-forget a command; failures show up in <see cref="LastError"/>.</summary>
+    // Fire-and-forget a command; failures show up in LastError.
     public void Run(Func<IPlaybackSource, Task> action) => RunOn(Current.Source, action);
 
     public void RunWeb(Func<SpotifyWebSource, Task> action) => RunOn(Web, action);

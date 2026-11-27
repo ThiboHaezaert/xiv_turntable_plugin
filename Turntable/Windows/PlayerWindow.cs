@@ -29,7 +29,6 @@ public sealed class PlayerWindow : Window, IDisposable
     private int? volumeDrag;
     private bool libraryOpen;
 
-    // Library panel state (Web API only).
     private IReadOnlyList<SpotifyPlaylist>? playlists;
     private IReadOnlyList<SpotifyTrack>? searchResults;
     private IReadOnlyList<SpotifyDevice>? devices;
@@ -220,7 +219,6 @@ public sealed class PlayerWindow : Window, IDisposable
         var smallY = rowY + (big.Y - small.Y) / 2;
         var startX = ImGui.GetCursorPosX();
 
-        // Transport buttons on the left.
         IconToggle(FontAwesomeIcon.Random, small, smallY, state?.Shuffle == true, state?.Can(PlaybackCapabilities.Shuffle) == true,
             "Shuffle", () => player.SetShuffle(state?.Shuffle != true));
         ImGui.SameLine();
@@ -249,12 +247,10 @@ public sealed class PlayerWindow : Window, IDisposable
             player.CycleRepeat);
         if (repeat == RepeatMode.Track)
         {
-            // Little "1" badge for repeat-one.
             var max = ImGui.GetItemRectMax();
             ImGui.GetWindowDrawList().AddText(max - new Vector2(9, 15) * Scale, ImGui.GetColorU32(Accent), "1");
         }
 
-        // Volume + library on the right.
         var libraryWidth = small.X;
         var volumeIconWidth = small.X;
         var transportEnd = ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X;
@@ -350,13 +346,12 @@ public sealed class PlayerWindow : Window, IDisposable
         }
         else
         {
-            var text = state.Artist.Length > 0 ? $"{state.Title} — {state.Artist}" : state.Title;
+            var text = state.Artist.Length > 0 ? $"{state.Title} - {state.Artist}" : state.Title;
             ImGui.TextUnformatted(Fit(text, textWidth));
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip($"{state.Title}\n{state.Artist}\n{state.Album}");
         }
 
-        // Thin progress line under the row.
         var fraction = state is { Duration.TotalSeconds: > 0 }
             ? (float)Math.Clamp(state.CurrentPosition.TotalSeconds / state.Duration.TotalSeconds, 0, 1)
             : 0f;
@@ -595,7 +590,7 @@ public sealed class PlayerWindow : Window, IDisposable
             Icon(icon, size, y, enabled, tooltip, onClick);
     }
 
-    /// <summary>Truncates text with an ellipsis so it fits in <paramref name="width"/> pixels.</summary>
+    // Truncates text with an ellipsis so it fits in width pixels.
     private static string Fit(string text, float width)
     {
         if (ImGui.CalcTextSize(text).X <= width)

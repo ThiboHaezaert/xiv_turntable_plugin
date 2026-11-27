@@ -236,11 +236,9 @@ public sealed class LyricsWindow : Window, IDisposable
         lastIndex = current;
     }
 
-    /// <summary>
-    /// Draws text centred horizontally. Long text is wrapped here (not by ImGui, whose wrapping is
-    /// left-aligned) so every wrapped row is centred too. The rows form one group, so hover/click
-    /// checks after this call cover the whole lyric line.
-    /// </summary>
+    // Draws text centred horizontally. Long text is wrapped here (not by ImGui, whose wrapping is
+    // left-aligned) so every wrapped row is centred too. The rows form one group, so hover/click
+    // checks after this call cover the whole lyric line.
     private static void CenteredLine(Vector4 color, string text, float width)
     {
         using var c = ImRaii.PushColor(ImGuiCol.Text, color);
@@ -254,7 +252,7 @@ public sealed class LyricsWindow : Window, IDisposable
         }
     }
 
-    /// <summary>Greedy word wrap; words too long for a row (or text without spaces, e.g. Japanese) are split by character.</summary>
+    // Greedy word wrap; words too long for a row (or text without spaces, e.g. Japanese) are split by character.
     private static List<string> WrapRows(string text, float width)
     {
         var rows = new List<string>();
